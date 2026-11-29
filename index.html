@@ -9,13 +9,14 @@
   <script defer src="python-source.js"></script>
   <script defer src="remembered-files.js"></script>
   <script defer src="app.js"></script>
-  <script defer src="inventory.js?v=deck-diff-3"></script>
+  <script defer src="inventory.js?v=proxy-counter-1"></script>
   <script defer src="inventory-ui.js"></script>
   <script defer src="merger-ui.js"></script>
   <script defer src="diff-ui.js?v=deck-diff-2"></script>
   <script defer src="cardmarket-ui.js?v=3"></script>
   <script defer src="wants-list-ui.js?v=2"></script>
   <script defer src="replay-extractor-ui.js"></script>
+  <script defer src="proxy-counter-ui.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -31,6 +32,7 @@
       <button id="cardmarket-tab" role="tab" aria-selected="false" aria-controls="cardmarket-panel" tabindex="-1">agg cardmarket orders</button>
       <button id="wants-list-tab" role="tab" aria-selected="false" aria-controls="wants-list-panel" tabindex="-1">agg wants lists</button>
       <button id="replay-extractor-tab" role="tab" aria-selected="false" aria-controls="replay-extractor-panel" tabindex="-1">Replay extractor</button>
+      <button id="proxy-tab" role="tab" aria-selected="false" aria-controls="proxy-panel" tabindex="-1">Proxy counter</button>
     </nav>
     <p class="help">Last picked files are remembered in this browser. Re-select a file to load any changes made on disk.</p>
 
@@ -245,6 +247,49 @@
         <div class="results-heading"><div><p class="eyebrow">READY TO ANALYZE</p><h2 id="replay-extractor-results-heading">Your extracted replay</h2></div></div>
         <div id="replay-extractor-stats" class="stats"></div>
         <p class="help">The download is JSONL: one complete JSON record per line. The original <code>.esreplay</code> is not changed.</p>
+      </section>
+    </main>
+
+    <main id="proxy-panel" role="tabpanel" aria-labelledby="proxy-tab" hidden>
+      <section class="intro">
+        <p class="eyebrow">KEEP EVERY DECK SLEEVED</p>
+        <h1>Shared cards.<br><span>Know your proxy count.</span></h1>
+        <p class="lede">Add your deck lists to count how many proxies you need per card.<br class="desktop-break"> Keeps every other deck covered even when the real copies sit in the deck using the fewest.</p>
+      </section>
+      <section class="panel input-panel" aria-labelledby="proxy-input-heading">
+        <div class="section-heading"><span class="step">01</span><h2 id="proxy-input-heading">Decks to check</h2><button id="proxy-example" class="text-button inventory-use" type="button">Try an example ↗</button></div>
+        <label class="inventory-file-label" for="proxy-files">Add deck list files — select multiple at once</label>
+        <input id="proxy-files" class="inventory-file" type="file" multiple accept=".txt,.dec,.dek,.csv,.tsv,text/plain,text/csv,text/tab-separated-values">
+        <p id="proxy-file-hint" class="help">Text, Arena, or CSV · Add more files anytime · Last lists remembered in this browser</p>
+      </section>
+      <div id="proxy-inputs" class="inventory-inputs merger-inputs"></div>
+      <div class="inventory-controls"><button id="proxy-add" class="secondary" type="button">+ Add pasted deck</button><p class="help">For each deck, main deck and sideboard copies are added together first. For every card used in two or more decks, proxies needed = total copies across decks minus the smallest count in a deck that uses it. For example: 3, 2, and 2 copies → 5 proxies.</p><button id="proxy-count" class="primary" type="button">Count proxies <span aria-hidden="true">→</span></button></div>
+      <p id="proxy-status" class="status" role="status" aria-live="polite">Choose multiple files or paste at least two decks below.</p>
+      <section id="proxy-results" class="panel results-panel" aria-labelledby="proxy-results-heading" hidden>
+        <div class="results-heading"><div><p class="eyebrow">PROXIES TO PRINT OR SLEEVE</p><h2 id="proxy-results-heading">Your proxy list</h2></div><div class="inventory-output-actions"><button id="proxy-copy" class="secondary" type="button" disabled>Copy list</button><button id="proxy-download" class="secondary" type="button" disabled>Download .txt ↓</button></div></div>
+        <div id="proxy-stats" class="stats"></div>
+        <div class="proxy-breakdown">
+          <div class="proxy-breakdown-header">
+            <h3 class="proxy-breakdown-title">Copies needed per deck</h3>
+            <div class="table-tools">
+              <div class="filters" role="group" aria-label="Filter proxy breakdown">
+                <button id="proxy-filter-proxies" data-proxy-filter="proxies" type="button" aria-pressed="true">Needs proxies</button>
+                <button id="proxy-filter-all" data-proxy-filter="all" type="button" aria-pressed="false">All cards</button>
+              </div>
+              <input id="proxy-search" type="search" placeholder="Find a card…" aria-label="Find a card in proxy breakdown">
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead id="proxy-table-head"></thead>
+              <tbody id="proxy-rows"></tbody>
+            </table>
+          </div>
+          <p id="proxy-table-empty" class="help" hidden>No cards match this filter.</p>
+        </div>
+        <label class="inventory-file-label" for="proxy-output">Proxy list (ready to copy or download)</label>
+        <textarea id="proxy-output" readonly spellcheck="false" placeholder="No proxies needed — no cards are shared across your decks." aria-describedby="proxy-output-help"></textarea>
+        <p id="proxy-output-help" class="help">Card quantities only, without Deck or Sideboard headings. Cards that appear in only one deck need 0 proxies and are omitted.</p>
       </section>
     </main>
     <footer><span>A little clarity before your next build.</span><span>DECK ANALYSER <span aria-hidden="true">/</span> LOCAL TOOLS</span></footer>

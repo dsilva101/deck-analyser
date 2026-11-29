@@ -228,7 +228,35 @@
     };
   }
 
-  const api = Object.freeze({ parseList, parseDiffList, compare, cardKey, merge, diff });
+  function countProxies(decks) {
+    const cards = new Map();
+    let separateTotal = 0;
+    decks.forEach((deck, index) => {
+      const counts = new Map();
+      for (const card of deck) {
+        if (!card.quantity) continue;
+        const key = cardKey(card.name);
+        addCount(counts, key, card.quantity);
+        if (!cards.has(key)) cards.set(key, { name: card.name, totalCopies: 0, minCopies: Infinity, proxies: 0, quantities: Array(decks.length).fill(0) });
+      }
+      for (const [key, count] of counts) {
+        const card = cards.get(key);
+        card.quantities[index] = count;
+        card.totalCopies += count;
+        if (!Number.isSafeInteger(card.totalCopies)) throw new Error("The combined deck quantities are too large.");
+        card.minCopies = Math.min(card.minCopies, count);
+        separateTotal += count;
+        if (!Number.isSafeInteger(separateTotal)) throw new Error("The combined deck quantities are too large.");
+      }
+    });
+    const rows = [...cards.values()].map((card) => ({ ...card, proxies: card.totalCopies - card.minCopies }));
+    const proxyRows = rows.filter((card) => card.proxies > 0);
+    const totalProxies = proxyRows.reduce((count, card) => count + card.proxies, 0);
+    const text = proxyRows.map((card) => `${card.proxies} ${card.name}`).join("\n");
+    return { rows, proxyRows, totalProxies, separateTotal, text };
+  }
+
+  const api = Object.freeze({ parseList, parseDiffList, compare, cardKey, merge, diff, countProxies });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DeckInventory = api;
 })(globalThis);

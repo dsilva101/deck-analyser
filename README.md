@@ -80,6 +80,21 @@ read; blank lines, headings, and notes are ignored. This uses the same offline
 card-name cleanup and matching rules as Inventory check, including ignoring set
 codes and foil markers.
 
+## Proxy counter
+
+Choose multiple deck files or paste each deck into its own input, then click
+**Count proxies**. Duplicate rows and main-deck/sideboard copies are added
+within each deck first. For every card used in two or more decks, the number of
+proxies needed is the **total copies across all decks minus the smallest count
+in a deck that uses it**. For example, decks using 3, 2, and 2 copies of the
+same card need `3 + 2 + 2 - 2 = 5` proxies, so when the real copies sit in a
+2-copy deck, the other decks still have all of their proxies.
+
+Cards that appear in only one deck need 0 proxies and are omitted from the
+copyable/downloadable `proxy-list.txt` output. Text, Arena, and CSV/TSV formats
+use the inventory parser and matching rules. The tool works completely offline
+and remembers its inputs across visits. Limits: 100 decks and 20 MB per list.
+
 ## Independent local Python implementation
 
 `deck_rotation.py` is a local copy of the original checker, refactored to share
@@ -116,7 +131,7 @@ CLI and browser caches are separate. No existing cache was copied.
 ```sh
 python3 -m unittest discover -s tests -v
 node --check app.js
-node --test tests/inventory.test.js tests/merger.test.js
+node --test tests/inventory.test.js tests/merger.test.js tests/proxy_counter.test.js
 ```
 
 The browser integration test uses Playwright if installed:
@@ -128,6 +143,7 @@ python3 tests/remembered_files_browser_check.py
 python3 tests/merger_browser_check.py
 python3 tests/diff_browser_check.py
 python3 tests/wants_list_browser_check.py
+python3 tests/proxy_counter_browser_check.py
 ```
 
 It opens `index.html` via `file://`, loads the real Python runtime, and uses
