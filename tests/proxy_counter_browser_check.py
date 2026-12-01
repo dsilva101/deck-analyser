@@ -8,7 +8,7 @@ URL = (ROOT / "index.html").as_uri()
 DECK_A = "Deck\n2 Thoughtseize (THS) 107\n1 THOUGHTSEIZE\n20 Swamp\nSideboard\n1 Duress"
 DECK_B = "Name,Quantity,Section\nThoughtseize,1,Main\nThoughtseize,1,Sideboard\nDuress,2,Main\nIsland,20,Main"
 DECK_C = "Deck\n2 Thoughtseize\n20 Forest"
-EXPECTED = "5 Thoughtseize\n2 Duress"
+EXPECTED = "4 Thoughtseize\n1 Duress"
 
 with sync_playwright() as p, TemporaryDirectory(prefix="proxy-counter-browser-") as profile:
     errors, network = [], []
@@ -34,12 +34,12 @@ with sync_playwright() as p, TemporaryDirectory(prefix="proxy-counter-browser-")
     page.locator("#proxy-count").click()
     expect(page.locator("#proxy-status")).to_contain_text("no cards found")
 
-    # Example button demonstrates the 3, 2, 2 -> 5 proxies case.
+    # Example button demonstrates the 4, 1, 2 -> 3 proxies case.
     page.locator("#proxy-example").click()
     expect(page.locator("#proxy-inputs textarea")).to_have_count(3)
     page.locator("#proxy-count").click()
-    expect(page.locator("#proxy-output")).to_have_value("5 Thoughtseize\n4 Fatal Push\n1 Duress")
-    assert page.locator("#proxy-stats strong").all_text_contents() == ["3", "3", "10", "7"]
+    expect(page.locator("#proxy-output")).to_have_value("3 Thoughtseize\n2 Fatal Push\n1 Duress")
+    assert page.locator("#proxy-stats strong").all_text_contents() == ["3", "3", "6", "7"]
 
     # Remove example decks and upload three deck files (TXT + CSV).
     for _ in range(3):
@@ -53,12 +53,14 @@ with sync_playwright() as p, TemporaryDirectory(prefix="proxy-counter-browser-")
     expect(page.locator("#proxy-count")).to_be_enabled()
     page.locator("#proxy-count").click()
     expect(page.locator("#proxy-output")).to_have_value(EXPECTED)
-    assert page.locator("#proxy-stats strong").all_text_contents() == ["3", "2", "7", "5"]
+    assert page.locator("#proxy-stats strong").all_text_contents() == ["3", "2", "5", "5"]
 
     # Breakdown table is immediately visible showing shared cards and copies per deck.
     expect(page.locator("#proxy-rows tr")).to_have_count(2)
-    assert page.locator("#proxy-rows tr").nth(0).locator("td").all_text_contents() == ["Thoughtseize", "5", "3", "2", "2", "7"]
-    assert page.locator("#proxy-rows tr").nth(1).locator("td").all_text_contents() == ["Duress", "2", "1", "2", "—", "3"]
+    assert page.locator("#proxy-rows tr").nth(0).locator("td").all_text_contents() == ["Thoughtseize", "4", "3", "2", "2", "7"]
+    assert page.locator("#proxy-rows tr").nth(1).locator("td").all_text_contents() == ["Duress", "1", "1", "2", "—", "3"]
+    assert page.locator("#proxy-rows tr").nth(0).locator(".proxy-pill").get_attribute("title") == "Total 7 copies across decks − highest single-deck count 3 = 4 proxies"
+    assert page.locator("#proxy-rows tr").nth(1).locator(".proxy-pill").get_attribute("title") == "Total 3 copies across decks − highest single-deck count 2 = 1 proxy"
     page.locator("#proxy-filter-all").click()
     expect(page.locator("#proxy-rows tr")).to_have_count(5)
     page.locator("#proxy-search").fill("duress")
@@ -92,7 +94,7 @@ with sync_playwright() as p, TemporaryDirectory(prefix="proxy-counter-browser-")
     expect(page.locator("#proxy-results")).to_be_hidden()
     page.locator("#proxy-inputs textarea").nth(3).fill("4 Thoughtseize")
     page.locator("#proxy-count").click()
-    expect(page.locator("#proxy-output")).to_have_value("9 Thoughtseize\n2 Duress")
+    expect(page.locator("#proxy-output")).to_have_value("7 Thoughtseize\n1 Duress")
 
     page.locator("#proxy-inputs textarea").nth(3).fill("1.5 Thoughtseize")
     expect(page.locator("#proxy-results")).to_be_hidden()
@@ -107,7 +109,7 @@ with sync_playwright() as p, TemporaryDirectory(prefix="proxy-counter-browser-")
     page.locator("#proxy-files").set_input_files({"name": "deck-a.txt", "mimeType": "text/plain", "buffer": b"4 Thoughtseize"})
     expect(page.locator("#proxy-inputs textarea")).to_have_count(3)
     page.locator("#proxy-count").click()
-    expect(page.locator("#proxy-output")).to_have_value("6 Thoughtseize")
+    expect(page.locator("#proxy-output")).to_have_value("4 Thoughtseize")
 
     # No shared cards disables copy/download and clears proxy output.
     for _ in range(3):

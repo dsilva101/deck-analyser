@@ -9,14 +9,14 @@
   <script defer src="python-source.js"></script>
   <script defer src="remembered-files.js"></script>
   <script defer src="app.js"></script>
-  <script defer src="inventory.js?v=proxy-counter-1"></script>
+  <script defer src="inventory.js?v=proxy-counter-2"></script>
   <script defer src="inventory-ui.js"></script>
   <script defer src="merger-ui.js"></script>
   <script defer src="diff-ui.js?v=deck-diff-2"></script>
   <script defer src="cardmarket-ui.js?v=3"></script>
   <script defer src="wants-list-ui.js?v=2"></script>
   <script defer src="replay-extractor-ui.js"></script>
-  <script defer src="proxy-counter-ui.js"></script>
+  <script defer src="proxy-counter-ui.js?v=proxy-counter-2"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -254,7 +254,7 @@
       <section class="intro">
         <p class="eyebrow">KEEP EVERY DECK SLEEVED</p>
         <h1>Shared cards.<br><span>Know your proxy count.</span></h1>
-        <p class="lede">Add your deck lists to count how many proxies you need per card.<br class="desktop-break"> Keeps every other deck covered even when the real copies sit in the deck using the fewest.</p>
+        <p class="lede">Add your deck lists to count how many proxies you need per card.<br class="desktop-break"> Assumes you own the highest count needed by any single deck and proxy the rest.</p>
       </section>
       <section class="panel input-panel" aria-labelledby="proxy-input-heading">
         <div class="section-heading"><span class="step">01</span><h2 id="proxy-input-heading">Decks to check</h2><button id="proxy-example" class="text-button inventory-use" type="button">Try an example ↗</button></div>
@@ -263,7 +263,7 @@
         <p id="proxy-file-hint" class="help">Text, Arena, or CSV · Add more files anytime · Last lists remembered in this browser</p>
       </section>
       <div id="proxy-inputs" class="inventory-inputs merger-inputs"></div>
-      <div class="inventory-controls"><button id="proxy-add" class="secondary" type="button">+ Add pasted deck</button><p class="help">For each deck, main deck and sideboard copies are added together first. For every card used in two or more decks, proxies needed = total copies across decks minus the smallest count in a deck that uses it. For example: 3, 2, and 2 copies → 5 proxies.</p><button id="proxy-count" class="primary" type="button">Count proxies <span aria-hidden="true">→</span></button></div>
+      <div class="inventory-controls"><button id="proxy-add" class="secondary" type="button">+ Add pasted deck</button><p class="help">For each deck, main deck and sideboard copies are added together first. For every card used in two or more decks, proxies needed = total copies across decks minus the highest count in any single deck. For example: 4, 1, and 2 copies → 3 proxies.</p><button id="proxy-count" class="primary" type="button">Count proxies <span aria-hidden="true">→</span></button></div>
       <p id="proxy-status" class="status" role="status" aria-live="polite">Choose multiple files or paste at least two decks below.</p>
       <section id="proxy-results" class="panel results-panel" aria-labelledby="proxy-results-heading" hidden>
         <div class="results-heading"><div><p class="eyebrow">PROXIES TO PRINT OR SLEEVE</p><h2 id="proxy-results-heading">Your proxy list</h2></div><div class="inventory-output-actions"><button id="proxy-copy" class="secondary" type="button" disabled>Copy list</button><button id="proxy-download" class="secondary" type="button" disabled>Download .txt ↓</button></div></div>

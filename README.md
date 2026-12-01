@@ -85,10 +85,10 @@ codes and foil markers.
 Choose multiple deck files or paste each deck into its own input, then click
 **Count proxies**. Duplicate rows and main-deck/sideboard copies are added
 within each deck first. For every card used in two or more decks, the number of
-proxies needed is the **total copies across all decks minus the smallest count
-in a deck that uses it**. For example, decks using 3, 2, and 2 copies of the
-same card need `3 + 2 + 2 - 2 = 5` proxies, so when the real copies sit in a
-2-copy deck, the other decks still have all of their proxies.
+proxies needed is the **total copies across all decks minus the highest count
+in any single deck**. For example, decks using 4, 1, and 2 copies of the same
+card need `4 + 1 + 2 - 4 = 3` proxies, assuming you own the 4 real copies
+needed by the single deck using the most.
 
 Cards that appear in only one deck need 0 proxies and are omitted from the
 copyable/downloadable `proxy-list.txt` output. Text, Arena, and CSV/TSV formats

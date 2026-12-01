@@ -78,7 +78,7 @@
       pill.className = card.proxies > 0 ? "proxy-pill" : "proxy-pill zero";
       pill.textContent = card.proxies;
       if (card.proxies > 0) {
-        pill.title = `Total ${card.totalCopies} copies across decks − smallest deck count ${card.minCopies} = ${card.proxies} proxies`;
+        pill.title = `Total ${card.totalCopies} copies across decks − highest single-deck count ${card.maxCopies} = ${card.proxies} ${card.proxies === 1 ? "proxy" : "proxies"}`;
       }
       proxyCell.append(pill);
       row.append(proxyCell);
@@ -204,8 +204,8 @@
 
   $("proxy-example").addEventListener("click", () => {
     decks = [
-      fresh("Deck\n3 Thoughtseize\n4 Fatal Push\n20 Swamp\n\nSideboard\n1 Duress", "Example A"),
-      fresh("Deck\n2 Thoughtseize\n2 Fatal Push\n20 Island\n\nSideboard\n2 Negate", "Example B"),
+      fresh("Deck\n4 Thoughtseize\n4 Fatal Push\n20 Swamp\n\nSideboard\n1 Duress", "Example A"),
+      fresh("Deck\n1 Thoughtseize\n2 Fatal Push\n20 Island\n\nSideboard\n2 Negate", "Example B"),
       fresh("Deck\n2 Thoughtseize\n1 Duress\n20 Forest", "Example C"),
     ];
     invalidate(); renderInputs(); restorePicker(); void remember();
